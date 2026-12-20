@@ -3,6 +3,9 @@ dist: jammy
 python:
   - "3.12"
 
+git:
+  depth: false
+
 env:
   - MPLBACKEND=Agg
 
