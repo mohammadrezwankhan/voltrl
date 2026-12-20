@@ -1,0 +1,20 @@
+language: python
+dist: jammy
+python:
+  - "3.12"
+
+git:
+  depth: false
+
+env:
+  - MPLBACKEND=Agg
+
+cache: pip
+
+install:
+  - python -m pip install --disable-pip-version-check -r requirements.txt
+
+script:
+  - python -m unittest discover -s tests -v
+  - python result_bundle_audit.py results_revision/experiment_manifest.json
+  - python result_bundle_audit.py results_revision2/experiment_manifest.json
